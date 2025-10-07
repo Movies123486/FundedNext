@@ -1,0 +1,179 @@
+# Elite Trading Bot Configuration
+# Enhanced with Ensemble ML + Regression Prediction
+
+
+# MT5 Connection Settings
+mt5:
+  login: 274309187
+  password: "India0000#"
+  server: "Exness-MT5Trial6"
+  path: "C:\\Program Files\\MetaTrader 5\\terminal64.exe"
+  
+# Account Configuration
+account:
+  size: 25000
+  currency: USD
+  type: funded
+  broker: mt5
+  leverage: 1:100
+
+# Risk Management
+risk:
+  max_daily_loss_percent: 5.0
+  max_daily_loss_amount: 1250
+  max_total_drawdown_percent: 10.0
+  max_total_drawdown_amount: 2500
+  max_position_size_percent: 5.0
+  max_risk_per_trade_percent: 1.0
+  max_open_positions: 3
+  min_stop_loss_points: 10
+  max_stop_loss_percent: 3.0
+  min_risk_reward_ratio: 1.5
+  max_risk_reward_ratio: 5.0
+  enable_circuit_breaker: true
+  max_consecutive_losses: 3
+  circuit_breaker_cooldown_minutes: 60
+  max_correlated_positions: 2
+  correlation_threshold: 0.7
+
+# Trading Hours (UTC)
+trading_hours:
+  enabled: true
+  timezone: UTC
+  forex:
+    enabled: true
+    sessions:
+      - name: london
+        start: "08:00"
+        end: "17:00"
+      - name: new_york
+        start: "13:00"
+        end: "22:00"
+  stocks:
+    enabled: true
+    start: "09:30"
+    end: "16:00"
+    trading_days: [1, 2, 3, 4, 5]
+  crypto:
+    enabled: true
+    full_time: true
+
+# Symbols Configuration
+symbols:
+  forex:
+    - EURUSDm
+    - GBPUSDm
+    - USDJPYm
+    - AUDUSDm
+    - USDCADm
+  indices:
+    - US30m
+    - US500m
+  commodities:
+    - XAUUSDm
+    - XAGUSDm
+  crypto:
+    - BTCUSDm
+    - ETHUSDm
+
+# Execution Settings
+execution:
+  order_type: MARKET
+  slippage_tolerance: 3
+  max_retry_attempts: 3
+  retry_delay_seconds: 2
+  allow_partial_fills: false
+  min_fill_percent: 100
+  enable_trailing_stop: true
+  trailing_stop_activation_percent: 1.0
+  trailing_stop_distance_percent: 0.5
+  enable_breakeven: true
+  breakeven_activation_percent: 0.5
+  breakeven_offset_points: 5
+
+# Data Settings
+data:
+  timeframes:
+    primary: H1      # Changed from M15 to H1
+    secondary: H4
+    tertiary: D1
+  lookback_periods: 500
+  update_interval_seconds: 60  # Check every 60 seconds for H1
+  enable_cache: true
+  cache_ttl_seconds: 300
+
+# Strategy Management - ELITE CONFIGURATION
+strategy:
+  active_strategies:
+    - name: elite_hybrid_ml  # Elite strategy with ensemble + regression
+      enabled: true
+      symbols: all
+      timeframe: M15
+      max_positions: 2
+  
+  # Ensemble ML Configuration
+  ensemble:
+    enabled: true
+    min_ml_confidence: 55.0  # Minimum confidence threshold (60-70 recommended)
+    
+    # Model weights (auto-adjusted based on performance)
+    model_weights:
+      rf: 0.20        # Random Forest
+      xgb: 0.25       # XGBoost
+      lgb: 0.20       # LightGBM
+      catb: 0.25      # CatBoost (usually best performer)
+      lstm: 0.10      # LSTM
+    
+    # Agreement threshold (all models should somewhat agree)
+    min_agreement: 50.0  # Minimum agreement between models (%)
+    
+    # Confidence-based position sizing
+    position_size_scaling:
+      high_confidence: 1.0    # >75% confidence = full size
+      medium_confidence: 0.85  # 65-75% = 85% size
+      low_confidence: 0.7     # 60-65% = 70% size
+  
+  # Regression Prediction Configuration
+  regression:
+    enabled: true
+    
+    # Dynamic TP/SL settings
+    use_dynamic_tp_sl: true
+    
+    # Minimum confidence to use regression prediction
+    min_regression_confidence: 50.0
+    
+    # Override standard TP/SL if regression confidence is high
+    override_threshold: 70.0
+    
+    # Fallback to ATR-based if regression fails
+    fallback_to_atr: true
+  
+  # Performance tracking
+  track_model_performance: true
+  auto_adjust_weights: true  # Adjust weights based on recent performance
+  
+  enable_rotation: false
+
+# Monitoring & Alerts
+monitoring:
+  log_level: INFO
+  log_to_file: true
+  log_to_console: true
+  log_rotation: daily
+  log_retention_days: 30
+  collect_metrics: true
+  metrics_interval_seconds: 60
+  
+  alerts:
+    enabled: true
+    
+    telegram:
+      enabled: true
+      send_trade_notifications: true
+      send_risk_alerts: true
+      send_daily_summary: true
+      send_ml_stats: true
+
+    debug:
+  skip_training: true   # ✅ This will prevent retraining every time

@@ -1,0 +1,202 @@
+# Trading Bot Configuration
+# MT5 Multi-Market Trading System
+
+# Account Configuration
+account:
+  size: 25000
+  currency: USD
+  type: funded
+  broker: mt5
+  leverage: 1:100
+
+# Risk Management
+risk:
+  max_daily_loss_percent: 5.0
+  max_daily_loss_amount: 1250
+  max_total_drawdown_percent: 10.0
+  max_total_drawdown_amount: 2500
+  max_position_size_percent: 5.0
+  max_risk_per_trade_percent: 1.0
+  max_open_positions: 3
+  min_stop_loss_points: 10
+  max_stop_loss_percent: 3.0
+  min_risk_reward_ratio: 1.5
+  max_risk_reward_ratio: 5.0
+  enable_circuit_breaker: true
+  max_consecutive_losses: 3
+  circuit_breaker_cooldown_minutes: 60
+  max_correlated_positions: 2
+  correlation_threshold: 0.7
+
+# Trading Hours (UTC)
+trading_hours:
+  enabled: true
+  timezone: UTC
+  forex:
+    enabled: true
+    sessions:
+      - name: asian
+        start: "00:00"
+        end: "09:00"
+      - name: london
+        start: "08:00"
+        end: "17:00"
+      - name: new_york
+        start: "13:00"
+        end: "22:00"
+  stocks:
+    enabled: true
+    start: "09:30"
+    end: "16:00"
+    trading_days: [1, 2, 3, 4, 5]
+  crypto:
+    enabled: true
+    full_time: true
+
+# Symbols Configuration
+symbols:
+  forex:
+    - EURUSD
+    - GBPUSD
+    - USDJPY
+    - AUDUSD
+    - USDCAD
+    - NZDUSD
+    - USDCHF
+  indices:
+    - US30
+    - US500
+    - NAS100
+    - GER40
+    - UK100
+  commodities:
+    - XAUUSD
+    - XAGUSD
+    - USOIL
+  crypto:
+    - BTCUSD
+    - ETHUSD
+    - LTCUSD
+
+# Execution Settings
+execution:
+  order_type: MARKET
+  slippage_tolerance: 3
+  max_retry_attempts: 3
+  retry_delay_seconds: 2
+  allow_partial_fills: false
+  min_fill_percent: 100
+  enable_trailing_stop: true
+  trailing_stop_activation_percent: 1.0
+  trailing_stop_distance_percent: 0.5
+  enable_breakeven: true
+  breakeven_activation_percent: 0.5
+  breakeven_offset_points: 5
+
+# Data Settings
+data:
+  timeframes:
+    primary: M15
+    secondary: H1
+    tertiary: H4
+  lookback_periods: 500
+  update_interval_seconds: 1
+  enable_cache: true
+  cache_ttl_seconds: 300
+
+# Monitoring & Alerts
+monitoring:
+  log_level: INFO
+  log_to_file: true
+  log_to_console: true
+  log_rotation: daily
+  log_retention_days: 30
+  collect_metrics: true
+  metrics_interval_seconds: 60
+  health_check_interval_seconds: 30
+  alerts:
+    enabled: true
+    email:
+      enabled: false
+      critical_only: true
+    telegram:
+      enabled: true
+      send_trade_notifications: true
+      send_risk_alerts: true
+      send_daily_summary: true
+      summary_time: "17:00"
+    conditions:
+      - type: daily_loss
+        threshold: 80
+      - type: consecutive_losses
+        threshold: 2
+      - type: drawdown
+        threshold: 70
+      - type: connection_lost
+        immediate: true
+      - type: order_failed
+        immediate: true
+
+# Database
+database:
+  type: postgresql
+  pool_size: 10
+  max_overflow: 20
+  pool_recycle: 3600
+  echo: false
+
+# Performance
+performance:
+  enable_optimization: false
+  optimization_interval_days: 7
+  backtest_enabled: true
+  backtest_period_days: 90
+  track_metrics:
+    - win_rate
+    - profit_factor
+    - sharpe_ratio
+    - max_drawdown
+    - average_trade_duration
+    - expectancy
+
+# Strategy Management
+strategy:
+  active_strategies:
+    - name: momentum_breakout
+      enabled: true
+      symbols: all
+      timeframe: M15
+      max_positions: 2
+  min_ml_confidence: 60.0
+  enable_rotation: false
+  rotation_interval_days: 30
+  
+  strategy:
+  active_strategies:
+    - name: hybrid_momentum_ml
+      enabled: true
+min_ml_confidence: 60.0  # Recommended: 60–70
+
+
+# Safety Features
+safety:
+  enable_kill_switch: true
+  paper_trading: false
+  max_daily_trades: 10
+  pause_on_news: true
+  high_impact_news_buffer_minutes: 30
+  emergency_stop_on_margin_call: true
+  min_margin_level: 150
+
+# System
+system:
+  max_workers: 4
+  event_loop_policy: asyncio
+  auto_restart_on_error: true
+  max_restart_attempts: 3
+  restart_delay_seconds: 60
+  maintenance_window:
+    enabled: false
+    day: sunday
+    start: "22:00"
+    duration_hours: 2

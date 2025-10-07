@@ -1,0 +1,31 @@
+# Machine Learning Requirements - Enhanced
+# Add these to your existing requirements.txt
+
+# Deep Learning
+tensorflow==2.15.0
+keras==2.15.0
+
+# Traditional ML
+scikit-learn==1.3.2
+xgboost==2.0.3
+lightgbm==4.1.0
+catboost==1.2.2  # NEW: Better gradient boosting
+
+# Model Management
+joblib==1.3.2
+
+# Feature Engineering
+ta==0.11.0
+
+# Data Processing
+scipy==1.11.4
+imbalanced-learn==0.11.0  # NEW: Handle imbalanced data
+
+# Model Monitoring
+mlflow==2.9.2
+
+# Hyperparameter Tuning
+optuna==3.5.0
+
+# Ensemble Methods
+scikit-optimize==0.9.0  # NEW: Advanced optimization
